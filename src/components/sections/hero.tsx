@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/reveal";
 import { GithubIcon } from "@/components/icons/github";
 import { Hero3D } from "@/components/hero-3d";
+import { HeroPortrait } from "@/components/hero-portrait";
 import {
   Mail,
   ArrowRight,
@@ -30,6 +31,16 @@ export function Hero({
   const name = profile?.full_name ?? "Portfolio";
   const title = profile?.title ?? "Développeur";
   const tagline = profile?.bio?.split("\n").filter(Boolean)[0] ?? "";
+  const initials =
+    name
+      .split(/\s+/)
+      .map((word) => word[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "MN";
+  // Photo gérée depuis l'admin (avatar_url) ; repli sur un fichier local
+  // déposé dans /public si aucun avatar n'a encore été téléversé.
+  const photoUrl = profile?.avatar_url || "/portrait.jpg";
   const techTags = skills
     .filter((s) => s.category === "development")
     .slice(0, 5)
@@ -68,12 +79,12 @@ export function Hero({
             </p>
           </Reveal>
           <Reveal delay={0.1}>
-            <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
+            <h1 className="mt-2 text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">
               {name}
             </h1>
           </Reveal>
           <Reveal delay={0.15}>
-            <p className="mt-1 bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-5xl">
+            <p className="mt-1 bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-balance text-3xl font-extrabold tracking-tight text-transparent sm:text-5xl">
               {title}
             </p>
           </Reveal>
@@ -161,14 +172,28 @@ export function Hero({
           </Reveal>
         </div>
 
-        {/* ---- Objet 3D + cartes flottantes ---- */}
+        {/* ---- Portrait + globe 3D + cartes flottantes ---- */}
         <div className="relative order-1 md:order-2">
-          <div className="h-64 sm:h-80 md:h-[32rem]">
-            <Hero3D />
+          <div className="relative mx-auto w-full max-w-[13rem] sm:max-w-[18rem] lg:max-w-[23rem]">
+            {/* Halo doux + globe violet qui dépasse derrière le portrait */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(139,92,246,0.3),rgba(217,70,239,0.1)_50%,transparent_72%)] blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 sm:-right-20 sm:-top-20 sm:h-60 sm:w-60"
+            >
+              <Hero3D />
+            </div>
+
+            <div className="relative z-10">
+              <HeroPortrait src={photoUrl} alt={`Portrait de ${name}`} initials={initials} />
+            </div>
           </div>
 
           <div className="hidden md:block">
-            <div className="animate-floaty absolute left-0 top-12 rounded-xl border border-white/10 bg-white/5 p-3 shadow-xl backdrop-blur-md">
+            <div className="animate-floaty absolute -left-5 top-8 z-20 rounded-xl border border-white/10 bg-white/5 p-2.5 shadow-xl backdrop-blur-md">
               <div className="flex items-center gap-2.5">
                 <FolderGit2 className="h-5 w-5 text-fuchsia-400" />
                 <div>
@@ -181,7 +206,7 @@ export function Hero({
             </div>
 
             <div
-              className="animate-floaty absolute right-0 top-1/3 rounded-xl border border-white/10 bg-white/5 p-3 shadow-xl backdrop-blur-md"
+              className="animate-floaty absolute -right-5 bottom-44 z-20 rounded-xl border border-white/10 bg-white/5 p-2.5 shadow-xl backdrop-blur-md"
               style={{ animationDelay: "1.3s" }}
             >
               <div className="flex items-center gap-2.5">
@@ -196,7 +221,7 @@ export function Hero({
             </div>
 
             <div
-              className="animate-floaty absolute bottom-12 left-8 rounded-xl border border-white/10 bg-white/5 p-3 shadow-xl backdrop-blur-md"
+              className="animate-floaty absolute -left-4 bottom-20 z-20 rounded-xl border border-white/10 bg-white/5 p-2.5 shadow-xl backdrop-blur-md"
               style={{ animationDelay: "0.6s" }}
             >
               <div className="flex items-center gap-2.5">
