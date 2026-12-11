@@ -1,5 +1,5 @@
 -- ===========================================================================
--- 0003_storage.sql — Buckets de stockage + politiques d'accès
+-- 0003_storage.sql : Buckets de stockage + politiques d'accès
 -- Buckets publics en lecture : avatars, cv, projects.
 -- Écriture (upload/maj/suppression) réservée à l'admin authentifié.
 -- ===========================================================================

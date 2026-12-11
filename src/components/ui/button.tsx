@@ -19,7 +19,7 @@ const SIZES: Record<Size, string> = {
   lg: "h-12 px-7 text-base",
 };
 
-/** Classes d'un bouton — réutilisables sur <button>, <a> ou <Link>. */
+/** Classes d'un bouton, réutilisables sur <button>, <a> ou <Link>. */
 export function buttonClasses(
   variant: Variant = "primary",
   size: Size = "md",

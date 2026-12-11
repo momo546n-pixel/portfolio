@@ -1,4 +1,4 @@
-# Portfolio — Mouhamed Rassoul Niang
+# Portfolio · Mouhamed Rassoul Niang
 
 Portfolio de développeur full-stack, **professionnel, modifiable et évolutif**, avec un espace **Admin protégé** pour gérer compétences, projets, profil et messages **sans toucher au code**.
 
@@ -32,13 +32,13 @@ npm install
 ### 3.1 Créer le projet
 1. Va sur https://supabase.com → **New project**.
 2. Choisis un nom, un mot de passe de base de données (garde-le), une région proche (ex. *West EU*).
-3. Attends la fin de la création (1–2 minutes).
+3. Attends la fin de la création (1-2 minutes).
 
 ### 3.2 Récupérer les clés
 Dans ton projet Supabase : **Settings → API**. Note :
 - **Project URL** (ex. `https://abcd1234.supabase.co`)
 - **anon public** (clé publique)
-- **service_role** (clé secrète — ne la partage jamais)
+- **service_role** (clé secrète : ne la partage jamais)
 
 ### 3.3 Exécuter les migrations (création des tables + sécurité + stockage)
 Dans Supabase : **SQL Editor → New query**. Copie-colle puis exécute (bouton **Run**) le contenu de ces fichiers, **dans cet ordre** :

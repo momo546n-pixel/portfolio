@@ -1,5 +1,5 @@
 /**
- * Script de seed — remplit la base Supabase avec les informations de
+ * Script de seed : remplit la base Supabase avec les informations de
  * Mouhamed Rassoul Niang et ses 4 projets GitHub (descriptions + captures).
  *
  * Utilisation :
@@ -188,7 +188,7 @@ const EXPERIENCES = [
   },
   {
     role: "Stagiaire",
-    company: "Ministère des Finances et du Budget — Service Informatique",
+    company: "Ministère des Finances et du Budget · Service Informatique",
     location: "Sénégal",
     period: "2025 · 2 mois",
     description:
@@ -200,7 +200,7 @@ const EXPERIENCES = [
 const EDUCATION = [
   {
     title: "Licence en Télécommunications et Informatique",
-    institution: "ESMT — option Développement d'Applications Réparties",
+    institution: "ESMT · option Développement d'Applications Réparties",
     year: "2026",
     type: "formation",
     mention: "Mention Assez Bien",
@@ -209,7 +209,7 @@ const EDUCATION = [
   {
     title: "Licence 1 et Licence 2 en Télécommunications et Informatique",
     institution: "ESMT",
-    year: "2024 – 2025",
+    year: "2024-2025",
     type: "formation",
     mention: null,
     display_order: 1,
@@ -240,7 +240,7 @@ const EDUCATION = [
   },
   {
     title: "CCNA : Switching, Routing and Wireless Essentials",
-    institution: "ESMT — Cisco Networking Academy",
+    institution: "ESMT · Cisco Networking Academy",
     year: "2025",
     type: "certification",
     mention: null,
@@ -462,7 +462,7 @@ async function seedProjects() {
 }
 
 async function main() {
-  console.log("\n🌱 Seed du portfolio — démarrage\n");
+  console.log("\n🌱 Seed du portfolio - démarrage\n");
   await wipe();
   await seedProfile();
   await seedSkills();

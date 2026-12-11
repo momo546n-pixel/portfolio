@@ -106,7 +106,7 @@ export function EducationDocumentLinks({
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-2.5 sm:px-5">
                 <p className="hidden text-xs text-muted-foreground sm:block">
-                  Document PDF — {title}
+                  Document PDF · {title}
                 </p>
                 <div className="flex w-full flex-wrap gap-2 sm:w-auto">
                   <a

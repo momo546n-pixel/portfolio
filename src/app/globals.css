@@ -18,7 +18,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Couleur de marque (anthracite du CV) — constante dans les deux thèmes */
+  /* Couleur de marque (anthracite du CV), constante dans les deux thèmes */
   --color-brand: #3a3f47;
   --color-brand-light: #4b515b;
 

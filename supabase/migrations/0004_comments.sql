@@ -1,5 +1,5 @@
 -- ===========================================================================
--- 0004_comments.sql — Mur de commentaires public (page Contact)
+-- 0004_comments.sql : Mur de commentaires public (page Contact)
 -- Lecture + insertion publiques ; suppression réservée à l'admin.
 -- ===========================================================================
 

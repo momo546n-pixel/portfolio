@@ -30,7 +30,7 @@ export async function generateMetadata({
   const project = await getProjectBySlug(slug);
   if (!project) return { title: "Projet introuvable" };
   return {
-    title: `${project.title} — Projet`,
+    title: `${project.title} · Projet`,
     description: project.summary ?? undefined,
     openGraph: {
       title: project.title,

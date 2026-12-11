@@ -2,7 +2,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 
 /**
- * Client « service_role » — contourne la RLS. À n'utiliser QUE côté serveur
+ * Client « service_role » : contourne la RLS. À n'utiliser QUE côté serveur
  * (script de seed, tâches d'administration). Ne jamais l'importer dans un
  * composant client.
  */

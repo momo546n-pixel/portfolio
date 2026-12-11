@@ -1,5 +1,5 @@
 -- ===========================================================================
--- 0002_rls.sql — Row Level Security (RLS)
+-- 0002_rls.sql : Row Level Security (RLS)
 -- Principe : lecture publique des contenus publiés ; écriture réservée à
 -- l'admin (= tout utilisateur authentifié, l'inscription publique étant
 -- désactivée dans Supabase Auth, seul ton compte existe).

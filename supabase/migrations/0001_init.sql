@@ -1,5 +1,5 @@
 -- ===========================================================================
--- 0001_init.sql — Schéma initial du portfolio
+-- 0001_init.sql : Schéma initial du portfolio
 -- ===========================================================================
 
 create extension if not exists "pgcrypto";
