@@ -5,7 +5,9 @@ import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { Container } from "@/components/ui/container";
 import { ProjectCard } from "@/components/project-card";
 import { TechIcon, techStyle } from "@/components/tech-icon";
+import { EducationDocumentLinks } from "@/components/education-documents";
 import { SKILL_CATEGORIES } from "@/lib/types";
+import { getEducationDocuments } from "@/lib/education-documents";
 import type { Skill, Project, Education } from "@/lib/types";
 import {
   ChevronLeft,
@@ -218,6 +220,10 @@ export function PortfolioTabs({
                           {e.mention && (
                             <p className="mt-1 text-sm text-accent">{e.mention}</p>
                           )}
+                          <EducationDocumentLinks
+                            documents={getEducationDocuments(e)}
+                            title={e.title}
+                          />
                         </Item>
                       ))}
                     </ul>
@@ -244,6 +250,10 @@ export function PortfolioTabs({
                           {e.institution && (
                             <p className="text-sm text-muted-foreground">{e.institution}</p>
                           )}
+                          <EducationDocumentLinks
+                            documents={getEducationDocuments(e)}
+                            title={e.title}
+                          />
                         </Item>
                       ))}
                     </ul>

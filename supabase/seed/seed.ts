@@ -145,7 +145,7 @@ async function uploadImage(
 const PROFILE = {
   full_name: "Mouhamed Rassoul Niang",
   title: "Développeur Full-Stack",
-  location: "Rufisque, Dakar, Sénégal",
+  location: "Rufisque Ouest, Dakar, Sénégal",
   email: "momo546n@gmail.com",
   phone: "+221 78 405 13 45",
   github_url: "https://github.com/momo546n-pixel",
@@ -207,12 +207,20 @@ const EDUCATION = [
     display_order: 0,
   },
   {
+    title: "Licence 1 et Licence 2 en Télécommunications et Informatique",
+    institution: "ESMT",
+    year: "2024 – 2025",
+    type: "formation",
+    mention: null,
+    display_order: 1,
+  },
+  {
     title: "Baccalauréat S2",
     institution: "Complexe Scolaire El Hadji I. Niass",
     year: "2023",
     type: "formation",
-    mention: null,
-    display_order: 1,
+    mention: "Mention Passable",
+    display_order: 2,
   },
   {
     title: "Formation en anglais",
@@ -220,11 +228,19 @@ const EDUCATION = [
     year: "2021",
     type: "formation",
     mention: null,
-    display_order: 2,
+    display_order: 3,
+  },
+  {
+    title: "Brevet de fin d'études moyennes (BFEM)",
+    institution: "Institut Marc Perrot",
+    year: "2020",
+    type: "formation",
+    mention: null,
+    display_order: 4,
   },
   {
     title: "CCNA : Switching, Routing and Wireless Essentials",
-    institution: "Cisco Academy",
+    institution: "ESMT — Cisco Networking Academy",
     year: "2025",
     type: "certification",
     mention: null,
@@ -232,7 +248,7 @@ const EDUCATION = [
   },
   {
     title: "CCNAv7 : Introduction aux réseaux",
-    institution: "Cisco Academy",
+    institution: "Cisco Networking Academy",
     year: "2024",
     type: "certification",
     mention: null,
@@ -365,12 +381,12 @@ async function seedProfile() {
     const buf = readFileSync(cvPath);
     const { error } = await admin.storage
       .from("cv")
-      .upload("CV_Mouhamed_Rassoul_Niang.pdf", buf, {
+      .upload("CV_Mouhamed_Rassoul_Niang_2026.pdf", buf, {
         contentType: "application/pdf",
         upsert: true,
       });
     if (!error) {
-      cvUrl = admin.storage.from("cv").getPublicUrl("CV_Mouhamed_Rassoul_Niang.pdf").data
+      cvUrl = admin.storage.from("cv").getPublicUrl("CV_Mouhamed_Rassoul_Niang_2026.pdf").data
         .publicUrl;
       console.log("   ✓ CV téléversé");
     }

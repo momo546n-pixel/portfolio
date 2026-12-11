@@ -85,6 +85,18 @@ export interface Education {
   display_order: number;
 }
 
+/** Justificatif (diplôme, relevé, certificat) rattaché à une formation. */
+export interface EducationDocument {
+  /** Intitulé complet, affiché dans la visionneuse. */
+  label: string;
+  /** Libellé du bouton. */
+  action: string;
+  /** Chemin public du PDF. */
+  href: string;
+  /** Émetteur / précision affichée dans la visionneuse. */
+  issuer?: string;
+}
+
 export interface Message {
   id: string;
   name: string;

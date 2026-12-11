@@ -1,0 +1,8 @@
+# Fichiers binaires : jamais de conversion de fin de ligne.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff binary
+*.woff2 binary

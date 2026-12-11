@@ -110,6 +110,24 @@ npm run dev
 - **Import GitHub** : dans *Projets → Nouveau*, colle l'URL d'un dépôt → l'app récupère nom, description, langages, liens et captures du README (copiées dans ton stockage Supabase) et pré-remplit le projet. Corrige-le, puis publie.
 - **Messages** : consulte les messages du formulaire de contact, marque-les lus / non lus, supprime-les.
 
+### Justificatifs de formation
+
+Les diplômes, relevés de notes et certificats sont des PDF publics rangés dans
+`public/documents/` :
+
+```
+public/documents/
+├─ licence/          attestation de réussite + relevé de notes
+├─ bac/              diplôme + relevé de notes
+└─ certifications/   certificats Cisco / ESMT
+```
+
+Ils sont associés aux entrées de formation dans
+`src/lib/education-documents.ts` et s'affichent via un bouton
+« Voir le diplôme / le relevé / le certificat » qui ouvre une visionneuse PDF.
+Pour remplacer un document, il suffit d'écraser le PDF correspondant (même nom
+de fichier) puis de redéployer.
+
 ---
 
 ## 8. Envoyer le code sur GitHub
