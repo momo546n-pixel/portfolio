@@ -44,6 +44,18 @@ const RULES: { match: RegExp; documents: EducationDocument[] }[] = [
     ],
   },
   {
+    match: /oracle cloud infrastructure/,
+    documents: [
+      {
+        label: "eCertificate · Oracle Cloud Infrastructure Certified AI Foundations Associate",
+        action: "Voir le certificat",
+        href: "/documents/certifications/oracle-cloud-infrastructure-ai-foundations-associate.pdf",
+        issuer:
+          "Oracle University · 14 décembre 2026 · valable jusqu'au 14 décembre 2028",
+      },
+    ],
+  },
+  {
     match: /switching,? routing/,
     documents: [
       {

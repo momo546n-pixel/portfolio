@@ -120,7 +120,7 @@ Les diplômes, relevés de notes et certificats sont des PDF publics rangés dan
 public/documents/
 ├─ licence/          attestation de réussite + relevé de notes
 ├─ bac/              diplôme + relevé de notes
-└─ certifications/   certificats Cisco / ESMT
+└─ certifications/   certificats Cisco / ESMT / Oracle
 ```
 
 Ils sont associés aux entrées de formation dans
