@@ -106,6 +106,7 @@ npm run dev
 - **Tableau de bord** : vue d'ensemble (projets, compétences, messages).
 - **Profil** : texte « À propos », coordonnées, **photo** (remplace les initiales « MN »), **CV PDF**.
 - **Compétences** : ajouter / modifier / supprimer, choisir la catégorie, réordonner (flèches).
+- **Formations & certifications** : ajouter / modifier / supprimer une formation ou une certification (intitulé, organisme, année, mention) et réordonner les entrées.
 - **Projets** : créer / modifier / supprimer, image de couverture + galerie (upload), technologies, liens, **statut publié / brouillon**, **mis en avant**, ordre d'affichage.
 - **Import GitHub** : dans *Projets → Nouveau*, colle l'URL d'un dépôt → l'app récupère nom, description, langages, liens et captures du README (copiées dans ton stockage Supabase) et pré-remplit le projet. Corrige-le, puis publie.
 - **Messages** : consulte les messages du formulaire de contact, marque-les lus / non lus, supprime-les.
@@ -199,7 +200,7 @@ portfolio/
 
 ## 12. Évolutivité
 
-- **Expériences & formation** : les tables `experiences` et `education` existent déjà et s'affichent sur le site. Une interface d'admin dédiée pourra être ajoutée sans refonte (le modèle est en place).
+- **Expériences, formation & certifications** : les tables `experiences` et `education` sont entièrement gérables depuis l'admin (`/admin/experiences` et `/admin/formations`).
 - **Version anglaise (i18n)** : structure posée dans `src/i18n/`. Pour l'activer : ajouter `en.json`, l'enregistrer dans `get-dictionary.ts`, puis (optionnel) introduire un segment de route `[locale]`.
 - **Types de base de données** : régénérables via `npx supabase gen types typescript`.
 

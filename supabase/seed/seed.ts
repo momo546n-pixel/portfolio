@@ -239,12 +239,20 @@ const EDUCATION = [
     display_order: 4,
   },
   {
+    title: "Oracle Cloud Infrastructure 2026 Certified AI Foundations Associate",
+    institution: "Oracle",
+    year: "2026",
+    type: "certification",
+    mention: null,
+    display_order: 0,
+  },
+  {
     title: "CCNA : Switching, Routing and Wireless Essentials",
     institution: "ESMT · Cisco Networking Academy",
     year: "2025",
     type: "certification",
     mention: null,
-    display_order: 0,
+    display_order: 1,
   },
   {
     title: "CCNAv7 : Introduction aux réseaux",
@@ -252,7 +260,7 @@ const EDUCATION = [
     year: "2024",
     type: "certification",
     mention: null,
-    display_order: 1,
+    display_order: 2,
   },
 ];
 

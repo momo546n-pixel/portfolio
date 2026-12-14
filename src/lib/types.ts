@@ -12,6 +12,16 @@ export const SKILL_CATEGORIES: { value: SkillCategory; label: string }[] = [
   { value: "systems_networks", label: "Systèmes & réseaux" },
 ];
 
+export const EDUCATION_TYPES: { value: EducationType; label: string }[] = [
+  { value: "formation", label: "Formation" },
+  { value: "certification", label: "Certification" },
+];
+
+export const EDUCATION_TYPE_LABELS: Record<EducationType, string> = {
+  formation: "Formation",
+  certification: "Certification",
+};
+
 export const SKILL_CATEGORY_LABELS: Record<SkillCategory, string> = {
   development: "Développement",
   data_design: "Données & conception",

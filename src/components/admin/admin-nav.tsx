@@ -9,6 +9,7 @@ import {
   User,
   Wrench,
   Briefcase,
+  GraduationCap,
   FolderKanban,
   Mail,
   LogOut,
@@ -20,6 +21,7 @@ const LINKS = [
   { href: "/admin/profil", label: "Profil", icon: User },
   { href: "/admin/experiences", label: "Expériences", icon: Briefcase },
   { href: "/admin/competences", label: "Compétences", icon: Wrench },
+  { href: "/admin/formations", label: "Formations & certifs", icon: GraduationCap },
   { href: "/admin/projets", label: "Projets", icon: FolderKanban },
   { href: "/admin/messages", label: "Messages", icon: Mail },
 ];

@@ -1,11 +1,19 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { buttonClasses } from "@/components/ui/button";
-import { FolderKanban, Wrench, Briefcase, Mail, Plus, Pencil } from "lucide-react";
+import {
+  FolderKanban,
+  Wrench,
+  Briefcase,
+  GraduationCap,
+  Mail,
+  Plus,
+  Pencil,
+} from "lucide-react";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
-  const [projects, published, skills, experiences, messages, unread] =
+  const [projects, published, skills, experiences, education, messages, unread] =
     await Promise.all([
       supabase.from("projects").select("id", { count: "exact", head: true }),
       supabase
@@ -14,6 +22,7 @@ export default async function DashboardPage() {
         .eq("status", "published"),
       supabase.from("skills").select("id", { count: "exact", head: true }),
       supabase.from("experiences").select("id", { count: "exact", head: true }),
+      supabase.from("education").select("id", { count: "exact", head: true }),
       supabase.from("messages").select("id", { count: "exact", head: true }),
       supabase
         .from("messages")
@@ -44,6 +53,13 @@ export default async function DashboardPage() {
       icon: Briefcase,
     },
     {
+      label: "Formations",
+      value: education.count ?? 0,
+      sub: "diplômes & certifications",
+      href: "/admin/formations",
+      icon: GraduationCap,
+    },
+    {
       label: "Messages",
       value: messages.count ?? 0,
       sub: `${unread.count ?? 0} non lu(s)`,
@@ -59,7 +75,7 @@ export default async function DashboardPage() {
         Gérez le contenu de votre portfolio sans toucher au code.
       </p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {stats.map((s) => {
           const Icon = s.icon;
           return (
@@ -92,6 +108,9 @@ export default async function DashboardPage() {
           </Link>
           <Link href="/admin/experiences" className={buttonClasses("outline", "sm")}>
             <Briefcase className="h-4 w-4" /> Gérer les expériences
+          </Link>
+          <Link href="/admin/formations" className={buttonClasses("outline", "sm")}>
+            <GraduationCap className="h-4 w-4" /> Gérer les formations
           </Link>
           <Link href="/admin/profil" className={buttonClasses("outline", "sm")}>
             <Pencil className="h-4 w-4" /> Modifier le profil
