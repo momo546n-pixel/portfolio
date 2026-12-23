@@ -44,6 +44,17 @@ const RULES: { match: RegExp; documents: EducationDocument[] }[] = [
     ],
   },
   {
+    match: /agentic ai/,
+    documents: [
+      {
+        label: "eCertificate · Agentic AI Certified Foundations Associate",
+        action: "Voir le certificat",
+        href: "/documents/certifications/oracle-certified-foundations-associate-agentic-ai.pdf",
+        issuer: "Oracle University · 22 décembre 2026 · valable jusqu'au 22 décembre 2028",
+      },
+    ],
+  },
+  {
     match: /oracle cloud infrastructure/,
     documents: [
       {
@@ -89,6 +100,9 @@ function normalize(value: string): string {
 
 /** Renvoie les justificatifs associés à une formation (le cas échéant). */
 export function getEducationDocuments(education: Education): EducationDocument[] {
+  // Dès que la colonne `documents` existe (migration 0005), elle fait foi
+  // (même vide), ce qui permet de gérer les PDF depuis l'admin.
+  if (Array.isArray(education.documents)) return education.documents;
   const title = normalize(education.title);
   return RULES.find((rule) => rule.match.test(title))?.documents ?? [];
 }

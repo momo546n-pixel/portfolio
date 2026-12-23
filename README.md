@@ -46,6 +46,8 @@ Dans Supabase : **SQL Editor → New query**. Copie-colle puis exécute (bouton 
 1. `supabase/migrations/0001_init.sql`  → les tables
 2. `supabase/migrations/0002_rls.sql`   → la sécurité (lecture publique, écriture admin)
 3. `supabase/migrations/0003_storage.sql` → les espaces de stockage d'images (`avatars`, `cv`, `projects`)
+4. `supabase/migrations/0004_comments.sql` → le mur de commentaires public
+5. `supabase/migrations/0005_education_documents.sql` → les justificatifs PDF des formations / certifications (bucket `documents`)
 
 > Le stockage des images est donc configuré **automatiquement** par la migration 3 : rien d'autre à faire côté Storage.
 
@@ -106,15 +108,25 @@ npm run dev
 - **Tableau de bord** : vue d'ensemble (projets, compétences, messages).
 - **Profil** : texte « À propos », coordonnées, **photo** (remplace les initiales « MN »), **CV PDF**.
 - **Compétences** : ajouter / modifier / supprimer, choisir la catégorie, réordonner (flèches).
-- **Formations & certifications** : ajouter / modifier / supprimer une formation ou une certification (intitulé, organisme, année, mention) et réordonner les entrées.
+- **Formations & certifications** : ajouter / modifier / supprimer une formation ou une certification (intitulé, organisme, année, mention), **ajouter des PDF justificatifs** (diplôme, relevé, certificat) et réordonner les entrées.
 - **Projets** : créer / modifier / supprimer, image de couverture + galerie (upload), technologies, liens, **statut publié / brouillon**, **mis en avant**, ordre d'affichage.
 - **Import GitHub** : dans *Projets → Nouveau*, colle l'URL d'un dépôt → l'app récupère nom, description, langages, liens et captures du README (copiées dans ton stockage Supabase) et pré-remplit le projet. Corrige-le, puis publie.
 - **Messages** : consulte les messages du formulaire de contact, marque-les lus / non lus, supprime-les.
 
 ### Justificatifs de formation
 
-Les diplômes, relevés de notes et certificats sont des PDF publics rangés dans
-`public/documents/` :
+Les diplômes, relevés de notes et certificats sont des PDF publics rattachés à
+chaque formation / certification (champ `documents` de la table `education`).
+
+- **Depuis l'admin** (`/admin/formations`) : bouton « Ajouter un PDF » sur chaque
+  entrée → le fichier est envoyé dans le bucket public `documents` de Supabase,
+  puis vous pouvez modifier son libellé et sa précision ou le supprimer.
+- **Migration à exécuter une fois** dans Supabase → SQL Editor :
+  `supabase/migrations/0005_education_documents.sql` (ajoute la colonne
+  `documents`, crée le bucket `documents` et rattache les justificatifs déjà
+  présents dans `public/documents/`).
+
+Les anciens justificatifs restent disponibles dans `public/documents/` :
 
 ```
 public/documents/
@@ -123,11 +135,8 @@ public/documents/
 └─ certifications/   certificats Cisco / ESMT / Oracle
 ```
 
-Ils sont associés aux entrées de formation dans
-`src/lib/education-documents.ts` et s'affichent via un bouton
-« Voir le diplôme / le relevé / le certificat » qui ouvre une visionneuse PDF.
-Pour remplacer un document, il suffit d'écraser le PDF correspondant (même nom
-de fichier) puis de redéployer.
+Ils s'affichent via un bouton « Voir le diplôme / le relevé / le certificat »
+qui ouvre une visionneuse PDF.
 
 ---
 

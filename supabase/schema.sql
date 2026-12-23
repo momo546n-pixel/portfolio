@@ -1,8 +1,4 @@
--- ===========================================================================
--- schema.sql — TOUT le schéma en un seul fichier (migrations 0001 + 0002 + 0003).
--- À coller en une fois dans le SQL Editor de Supabase, puis cliquer « Run ».
--- Ré-exécutable sans danger.
--- ===========================================================================
+
 
 -- ====================== 1) TABLES ==========================================
 create extension if not exists "pgcrypto";
@@ -102,6 +98,7 @@ create table if not exists public.education (
   year          text,
   type          education_type not null default 'formation',
   mention       text,
+  documents     jsonb not null default '[]'::jsonb,
   display_order int not null default 0
 );
 create index if not exists education_order_idx on public.education (type, display_order);
@@ -169,24 +166,24 @@ create policy messages_delete_admin on public.messages for delete to authenticat
 
 -- ====================== 3) STOCKAGE (buckets) ===============================
 insert into storage.buckets (id, name, public)
-values ('avatars','avatars',true), ('cv','cv',true), ('projects','projects',true)
+values ('avatars','avatars',true), ('cv','cv',true), ('projects','projects',true), ('documents','documents',true)
 on conflict (id) do nothing;
 
 drop policy if exists public_read_portfolio_buckets on storage.objects;
 create policy public_read_portfolio_buckets on storage.objects
-  for select using (bucket_id in ('avatars','cv','projects'));
+  for select using (bucket_id in ('avatars','cv','projects','documents'));
 
 drop policy if exists admin_insert_portfolio_buckets on storage.objects;
 create policy admin_insert_portfolio_buckets on storage.objects
-  for insert to authenticated with check (bucket_id in ('avatars','cv','projects'));
+  for insert to authenticated with check (bucket_id in ('avatars','cv','projects','documents'));
 
 drop policy if exists admin_update_portfolio_buckets on storage.objects;
 create policy admin_update_portfolio_buckets on storage.objects
-  for update to authenticated using (bucket_id in ('avatars','cv','projects'));
+  for update to authenticated using (bucket_id in ('avatars','cv','projects','documents'));
 
 drop policy if exists admin_delete_portfolio_buckets on storage.objects;
 create policy admin_delete_portfolio_buckets on storage.objects
-  for delete to authenticated using (bucket_id in ('avatars','cv','projects'));
+  for delete to authenticated using (bucket_id in ('avatars','cv','projects','documents'));
 
 -- ====================== 4) COMMENTAIRES (mur public) =======================
 create table if not exists public.comments (

@@ -205,6 +205,21 @@ const EDUCATION = [
     type: "formation",
     mention: "Mention Assez Bien",
     display_order: 0,
+    documents: [
+      {
+        label: "Attestation de réussite · Licence en Télécommunications et Informatique",
+        action: "Voir l'attestation",
+        href: "/documents/licence/attestation-de-reussite-esmt.pdf",
+        issuer:
+          "ESMT · Promotion 2026 · Spécialité Développement d'Applications Réparties",
+      },
+      {
+        label: "Relevé de notes · Semestre 6",
+        action: "Voir le relevé",
+        href: "/documents/licence/releve-de-notes-semestre-6.pdf",
+        issuer: "ESMT · Année académique 2025-2026 · Mention Assez Bien",
+      },
+    ],
   },
   {
     title: "Licence 1 et Licence 2 en Télécommunications et Informatique",
@@ -213,6 +228,7 @@ const EDUCATION = [
     type: "formation",
     mention: null,
     display_order: 1,
+    documents: [],
   },
   {
     title: "Baccalauréat S2",
@@ -221,6 +237,20 @@ const EDUCATION = [
     type: "formation",
     mention: "Mention Passable",
     display_order: 2,
+    documents: [
+      {
+        label: "Diplôme du baccalauréat · Série S2",
+        action: "Voir le diplôme",
+        href: "/documents/bac/diplome-baccalaureat.pdf",
+        issuer: "Université Cheikh Anta Diop de Dakar · Session 2023",
+      },
+      {
+        label: "Relevé de notes du baccalauréat · Série S2",
+        action: "Voir le relevé",
+        href: "/documents/bac/releve-de-notes-bac.pdf",
+        issuer: "Office du baccalauréat · Session normale 2023 · Mention Passable",
+      },
+    ],
   },
   {
     title: "Formation en anglais",
@@ -229,6 +259,7 @@ const EDUCATION = [
     type: "formation",
     mention: null,
     display_order: 3,
+    documents: [],
   },
   {
     title: "Brevet de fin d'études moyennes (BFEM)",
@@ -237,6 +268,24 @@ const EDUCATION = [
     type: "formation",
     mention: null,
     display_order: 4,
+    documents: [],
+  },
+  {
+    title: "Oracle Certified Foundations Associate : Agentic AI",
+    institution: "Oracle University",
+    year: "2026",
+    type: "certification",
+    mention: null,
+    display_order: 0,
+    documents: [
+      {
+        label: "eCertificate · Agentic AI Certified Foundations Associate",
+        action: "Voir le certificat",
+        href: "/documents/certifications/oracle-certified-foundations-associate-agentic-ai.pdf",
+        issuer:
+          "Oracle University · 22 décembre 2026 · valable jusqu'au 22 décembre 2028",
+      },
+    ],
   },
   {
     title: "Oracle Cloud Infrastructure 2026 Certified AI Foundations Associate",
@@ -244,7 +293,16 @@ const EDUCATION = [
     year: "2026",
     type: "certification",
     mention: null,
-    display_order: 0,
+    display_order: 1,
+    documents: [
+      {
+        label: "eCertificate · Oracle Cloud Infrastructure Certified AI Foundations Associate",
+        action: "Voir le certificat",
+        href: "/documents/certifications/oracle-cloud-infrastructure-ai-foundations-associate.pdf",
+        issuer:
+          "Oracle University · 14 décembre 2026 · valable jusqu'au 14 décembre 2028",
+      },
+    ],
   },
   {
     title: "CCNA : Switching, Routing and Wireless Essentials",
@@ -252,7 +310,15 @@ const EDUCATION = [
     year: "2025",
     type: "certification",
     mention: null,
-    display_order: 1,
+    display_order: 2,
+    documents: [
+      {
+        label: "Certificat CCNA : Switching, Routing and Wireless Essentials",
+        action: "Voir le certificat",
+        href: "/documents/certifications/ccna-switching-routing-wireless-essentials.pdf",
+        issuer: "ESMT · Cisco Networking Academy · 15 mai 2025",
+      },
+    ],
   },
   {
     title: "CCNAv7 : Introduction aux réseaux",
@@ -260,7 +326,15 @@ const EDUCATION = [
     year: "2024",
     type: "certification",
     mention: null,
-    display_order: 2,
+    display_order: 3,
+    documents: [
+      {
+        label: "Certificat CCNAv7 : Introduction to Networks",
+        action: "Voir le certificat",
+        href: "/documents/certifications/ccna-introduction-to-networks.pdf",
+        issuer: "Cisco Networking Academy · 21 août 2024",
+      },
+    ],
   },
 ];
 

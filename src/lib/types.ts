@@ -92,6 +92,8 @@ export interface Education {
   year: string | null;
   type: EducationType;
   mention: string | null;
+  /** Justificatifs PDF gérés depuis l'admin (colonne JSONB, migration 0005). */
+  documents?: EducationDocument[] | null;
   display_order: number;
 }
 
